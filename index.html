@@ -20,6 +20,12 @@
 
   <section class="filters">
     <div class="filter-group">
+      <h2>お気に入り</h2>
+      <div class="chips">
+        <button type="button" id="fav-only" class="chip" aria-pressed="false">☆ お気に入りのみ</button>
+      </div>
+    </div>
+    <div class="filter-group">
       <h2>曲名</h2>
       <div class="chips" id="filter-initial"></div>
     </div>
@@ -56,6 +62,24 @@
 <footer>
   <p>非公式ファンデータです。KONAMI とは無関係です。データ出典: BEMANIWiki 2nd</p>
 </footer>
+
+<div id="detail-overlay" class="detail-overlay" hidden>
+  <div class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="detail-head">
+      <button type="button" id="detail-fav" class="detail-fav" aria-label="お気に入り登録を切り替える">☆</button>
+      <div class="detail-head-text">
+        <h2 id="detail-title"></h2>
+        <p id="detail-artist"></p>
+      </div>
+      <button type="button" id="detail-close" class="detail-close" aria-label="閉じる">×</button>
+    </div>
+    <dl class="detail-meta" id="detail-meta"></dl>
+    <h3>難易度レベル</h3>
+    <div id="detail-levels"></div>
+    <h3>筐体での最速フィルター手順</h3>
+    <div id="detail-recipe"></div>
+  </div>
+</div>
 
 <script src="app.js"></script>
 </body>
