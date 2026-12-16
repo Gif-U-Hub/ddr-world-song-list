@@ -1,0 +1,112 @@
+:root {
+  --bg: #ffffff;
+  --fg: #1a1a1a;
+  --muted: #666666;
+  --border: #cccccc;
+  --chip-bg: #f2f2f2;
+  --chip-selected-bg: #1a73e8;
+  --chip-selected-fg: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16181d;
+    --fg: #e8e8e8;
+    --muted: #9aa0a6;
+    --border: #3c4043;
+    --chip-bg: #24272e;
+    --chip-selected-bg: #8ab4f8;
+    --chip-selected-fg: #16181d;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans",
+    "Noto Sans JP", sans-serif;
+  line-height: 1.5;
+}
+
+header h1 { font-size: 1.3rem; margin: 0 0 2px; }
+#meta { color: var(--muted); font-size: 0.85rem; margin: 0 0 12px; }
+
+.search-box input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.filter-group { margin-top: 12px; }
+.filter-group h2 { font-size: 0.9rem; margin: 0 0 6px; color: var(--muted); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+.chip {
+  border: 1px solid var(--border);
+  background: var(--chip-bg);
+  color: var(--fg);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chip.selected {
+  background: var(--chip-selected-bg);
+  color: var(--chip-selected-fg);
+  border-color: var(--chip-selected-bg);
+}
+
+.mode-toggle { display: inline-flex; gap: 6px; margin-right: 10px; }
+#filter-difficulty { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+
+#clear-all {
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  background: none;
+  color: var(--fg);
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+#count {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin: 16px 0 8px;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  padding: 6px 0;
+}
+
+#results { list-style: none; margin: 0; padding: 0; }
+
+#results li {
+  border-top: 1px solid var(--border);
+  padding: 8px 2px;
+}
+
+.song-title { font-weight: bold; }
+.song-artist { color: var(--muted); font-size: 0.9rem; }
+.song-detail { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+.song-detail .lv { font-variant-numeric: tabular-nums; }
+
+#more-note { color: var(--muted); font-size: 0.9rem; }
+
+footer {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}

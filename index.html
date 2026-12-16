@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DDR WORLD 楽曲リスト</title>
+<meta name="description" content="DanceDanceRevolution WORLD 全収録曲の検索・絞り込みリスト（非公式ファンデータ）">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>DDR WORLD 楽曲リスト</h1>
+  <p id="meta">読み込み中…</p>
+</header>
+
+<main>
+  <section class="search-box">
+    <input id="text-search" type="search" placeholder="曲名・アーティストで検索" autocomplete="off">
+  </section>
+
+  <section class="filters">
+    <div class="filter-group">
+      <h2>曲名</h2>
+      <div class="chips" id="filter-initial"></div>
+    </div>
+    <div class="filter-group">
+      <h2>LEVEL</h2>
+      <div class="chips" id="filter-level"></div>
+    </div>
+    <div class="filter-group">
+      <h2>難易度</h2>
+      <div class="chips">
+        <span class="mode-toggle" id="mode-toggle">
+          <button type="button" data-mode="sp" class="chip selected">SINGLE</button>
+          <button type="button" data-mode="dp" class="chip">DOUBLE</button>
+        </span>
+        <span id="filter-difficulty"></span>
+      </div>
+    </div>
+    <div class="filter-group">
+      <h2>バージョン</h2>
+      <div class="chips" id="filter-version"></div>
+    </div>
+    <div class="filter-group">
+      <h2>BPM（最大）</h2>
+      <div class="chips" id="filter-bpm"></div>
+    </div>
+    <button type="button" id="clear-all">フィルターをすべて解除</button>
+  </section>
+
+  <p id="count" aria-live="polite"></p>
+  <ul id="results"></ul>
+  <p id="more-note"></p>
+</main>
+
+<footer>
+  <p>非公式ファンデータです。KONAMI とは無関係です。データ出典: BEMANIWiki 2nd</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
